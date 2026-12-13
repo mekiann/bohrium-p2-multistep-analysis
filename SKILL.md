@@ -78,7 +78,12 @@ rules behind a result are always recoverable. **Decision rules:**
 impute only if the task asks or missingness is small and you record why;
 delete outliers only on explicit instruction — flagging plus rank tests
 is the default; never drop rows missing the target silently (the
-pipeline counts and logs them).
+pipeline counts and logs them). **Exact duplicates:** the plan default
+(`drop_exact_duplicates: true`) suits recording-error duplicates or a
+repeated ID; if identical rows are legitimate replicates or the case is
+a complete attributed snapshot with a stated n and no ID column, set
+`drop_exact_duplicates: false`, keep n as stated, and report the
+duplicate count as a finding rather than shrinking the sample.
 
 ### Step 2 — Run the pipeline (one command, seven checkpointed steps)
 
