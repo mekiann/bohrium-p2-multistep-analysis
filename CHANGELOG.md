@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1 — 2026-12-12 (pre-submission audit)
+- `report.py`/`pipeline.py`: `output_contract` parsing handles every
+  shape (list, `{fields: [...]}`, plain dict, `[{name: ...}]`) in both
+  the complete and partial result paths.
+- SKILL.md: explicit exact-duplicate decision
+  (`drop_exact_duplicates: false` for legitimate replicates / complete
+  snapshots with stated n). Re-ran 3 examples: verification_ok true.
+
 ## 1.0.0 — 2026-12-11
 
 Initial release for Bohrium Period 2, Research Data Analysis track
