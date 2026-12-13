@@ -1264,7 +1264,8 @@ class Pipeline:
                 case = json.load(open(self.case_json, encoding="utf-8"))
                 result["case_id"] = result["case_id"] or \
                     case.get("case_id") or case.get("id")
-                for key in (case.get("output_contract") or {}):
+                for key in reportlib.contract_fields_of(
+                        case.get("output_contract")):
                     result.setdefault(key, None)
             except ValueError:
                 pass
