@@ -290,6 +290,28 @@ def build_report(work, question=""):
     return "\n".join(lines), rep.cited
 
 
+def contract_fields_of(contract):
+    """Field names from any output_contract shape: list of names, list of
+    {name|key|field: ...} dicts, {fields: [...]}, {fields: {...}}, or a
+    plain {field: spec} dict. Unknown shapes yield [] (never invented)."""
+    if isinstance(contract, list):
+        out = []
+        for item in contract:
+            if isinstance(item, str):
+                out.append(item)
+            elif isinstance(item, dict):
+                for k in ("name", "key", "field"):
+                    if isinstance(item.get(k), str):
+                        out.append(item[k]); break
+        return out
+    if isinstance(contract, dict):
+        fields = contract.get("fields", contract)
+        if isinstance(fields, (list, dict)) and fields is not contract:
+            return contract_fields_of(fields)
+        return [str(k) for k in contract.keys()]
+    return []
+
+
 def build_result(work, output_dir, case_id=None, case_json=None,
                  question="", status="complete"):
     ingest = _load(work, "01_ingest.json", {})
@@ -308,10 +330,9 @@ def build_result(work, output_dir, case_id=None, case_json=None,
         with open(case_json, encoding="utf-8") as fh:
             case = json.load(fh)
         case_id = case_id or case.get("case_id") or case.get("id")
-        contract = case.get("output_contract") or {}
-        if isinstance(contract, dict):
-            for key in contract:
-                result[key] = None
+        contract = contract_fields_of(case.get("output_contract"))
+        for key in contract:
+            result[key] = None
     src = ingest.get("source", {})
     headline = {m["metric_id"]: m.get("value") for m in metrics}
     filled = {
